@@ -1,0 +1,70 @@
+type AuctionStats = record {
+  total_items : nat64;
+  active_items : nat64;
+  completed_items : nat64;
+  total_bids : nat64;
+};
+
+type Bid = record {
+  bidder : principal;
+  amount : nat64;
+  timestamp : nat64;
+};
+
+type CreateItemRequest = record {
+  title : text;
+  description : text;
+  starting_price : nat64;
+};
+
+type Item = record {
+  id : nat64;
+  title : text;
+  description : text;
+  owner : principal;
+  status : ItemStatus;
+  starting_price : nat64;
+  current_highest_bid : nat64;
+  highest_bidder : opt principal;
+  new_owner : opt principal;
+  created_at : nat64;
+  bid_count : nat64;
+};
+
+type ItemStatus = variant {
+  Active;
+  Stopped;
+};
+
+type Result = variant {
+  Ok : nat64;
+  Err : text;
+};
+
+type Result_1 = variant {
+  Ok : text;
+  Err : text;
+};
+
+type UpdateItemRequest = record {
+  title : opt text;
+  description : opt text;
+  starting_price : opt nat64;
+};
+
+service : {
+  bid_for_item : (nat64, nat64) -> (Result_1);
+  get_active_items : () -> (vec Item) query;
+  get_all_items : () -> (vec Item) query;
+  get_auction_stats : () -> (AuctionStats) query;
+  get_item : (nat64) -> (opt Item) query;
+  get_item_bids : (nat64) -> (vec Bid) query;
+  get_item_with_highest_price : () -> (opt Item) query;
+  get_items_count : () -> (nat64) query;
+  get_most_bid_item : () -> (opt Item) query;
+  get_user_items : (principal) -> (vec Item) query;
+  get_user_won_items : (principal) -> (vec Item) query;
+  list_item : (CreateItemRequest) -> (Result);
+  stop_item_listing : (nat64) -> (Result_1);
+  update_item_listing : (nat64, UpdateItemRequest) -> (Result_1);
+}

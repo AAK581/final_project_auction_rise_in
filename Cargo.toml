@@ -1,0 +1,5 @@
+[workspace]
+members = [
+    "src/final_project_auction_backend"
+]
+resolver = "2"

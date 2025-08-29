@@ -1,0 +1,7 @@
+node_modules/
+target/
+.dfx/
+*.zip
+*.wasm
+.env
+package-lock.json
